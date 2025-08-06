@@ -1,0 +1,6 @@
+{
+    "project_name": "my-cdk-app",
+    "asset_id": "zk2282",
+    "function_name": "my-lambda",
+    "api_gateway_name": "my-api-gateway"
+}

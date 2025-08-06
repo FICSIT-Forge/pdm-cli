@@ -1,0 +1,14 @@
+openapi: "3.0.1"
+info:
+  title: "scooby"
+  version: "1.0"
+paths:
+  /hello:
+    get:
+      summary: "A simple hello endpoint"
+      x-amazon-apigateway-integration:
+        type: "aws_proxy"
+        httpMethod: "POST"
+        uri:
+          Fn::Sub: "arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${HelloLambda.Arn}/invocations"
+        passthroughBehavior: "when_no_match"

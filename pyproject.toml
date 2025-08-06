@@ -1,0 +1,39 @@
+[project]
+name = "pdm-cli"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Lomesh Patel",email = "lomesh.patel@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13,<4.0"
+dependencies = [
+    "typer[all] (>=0.16.0,<0.17.0)"
+]
+
+[tool.poetry]
+packages = [{include = "pdm_cli"}]
+
+[tool.poetry.scripts]
+pdm = "pdm_cli.main:app"
+
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4.1"
+typer = {extras = ["testing"], version = "^0.16.0"}
+ruff = "^0.12.7"
+pytest-ruff = "^0.5"
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+addopts = "--ruff"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

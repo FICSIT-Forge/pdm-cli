@@ -1,0 +1,19 @@
+apiVersion: freddie.mac/v1
+kind: serverless-bom
+spec:
+  mode: hot-hot
+  supportGroupId: {{cookiecutter.asset_id}}
+  financeAppId: {{cookiecutter.asset_id}}
+  operatingContext:
+    contextVersion: 'v1.0.0'
+  workloadList:
+    - name: {{cookiecutter.function_name}}
+      kind: function
+      function:
+        runtime: python3.12
+        handler: main.handler
+        memory: 500
+        timeout: 300
+    - name: {{cookiecutter.api_gateway_name}}
+      kind: apigateway
+      openApiSpec: openapi.yaml
